@@ -36,17 +36,19 @@ const TaskList = ({ tasks, onUpdateTask, onDeleteTask}) => {
         }
     }
 
-    if (tasks.length === 0) {
+    if (tasks.count === 0) {
         return (
             <div className="text-center py-8 text-gray-400 font-mono">
                 No tasks yet. Add your first new task above.
             </div>
         )
     }
+    console.log('tasks: ', tasks)
+    console.log('tasks length: ', tasks.length)
   return (
     <div className="space-y-2">
         <AnimatePresence>
-            {tasks.map((task, index) => (
+            {tasks.length >= 1 && tasks.map((task, index) => (
                 <motion.div
                     key={task.id}
                     initial={{ opacity: 0, x: -20}}

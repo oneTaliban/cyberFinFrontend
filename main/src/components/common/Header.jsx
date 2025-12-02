@@ -2,17 +2,17 @@ import React, { useState, useEffect} from 'react';
 import {Cpu, DollarSign, CheckSquare, BarChart3, LogOut } from 'lucide-react';
 import { logout} from '../../services/auth';
 const Header = ({ activeTab, setActiveTab}) => {
-
-    const getUser = () => { 
+    const [username, setUsername] = useState('user')
+    useEffect(() => {
+    const getUser = () => {
         try {
             const user = localStorage.getItem(JSON.parse(user));
-            const username = user.username;
-            return username;
+            setUsername(user.username)
         } catch(error) {
             console.error("Failed to load username: ", error);
-            return 'user';
         }
     };
+    }, [username]);
 
 
     const navItems = [
@@ -56,7 +56,7 @@ const Header = ({ activeTab, setActiveTab}) => {
 
                 <div className="flex items-center space-x-4">
                     <div className="text-sm text-gray-400 font-mono">
-                        Welcome, {getUser()}
+                        Welcome, {username}
                     </div>
                     <button 
                         className='p-2 text-gray-gray-400 hover:text-hacker-green transition-colors'

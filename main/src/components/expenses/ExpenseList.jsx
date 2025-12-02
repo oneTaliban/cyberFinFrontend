@@ -4,6 +4,8 @@ import { Trash2, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 
 
 const ExpenseList = ({ expenses, onDeleteExpense}) => {
+    console.log('Expenses : ', expenses)
+    console.log('Expenses length: ', expenses.length)
     if (expenses.length === 0) {
         return (
             <div className="text-center py-8 text-gray-400 font-mono">
@@ -15,7 +17,7 @@ const ExpenseList = ({ expenses, onDeleteExpense}) => {
   return (
     <div className="space-y-2">
         <AnimatePresence>
-            {expenses.map((expense, index) => (
+            {expenses.length >= 1 && expenses.map((expense, index) => (
                 <motion.div
                     key={expense.id}
                     initial={{ opacity: 0, x: -20}}

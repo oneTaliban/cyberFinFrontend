@@ -4,6 +4,7 @@ import Terminal from '../common/Terminal';
 import { color } from 'framer-motion';
 
 const ExpenseStats = ({stats}) => {
+    console.log('Stats expenses: ', stats)
     const statCards = [
         {
             label: 'Total Balance',
