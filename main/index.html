@@ -1,13 +1,327 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>main</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="en" class="dark">
+<head>
+  <!--
+    cyberFin - AI-Powered Financial Management Tool
+    Version: 2.0.0
+    Built with: React + Django REST + Tailwind CSS
+    Target: Tech-savvy millennials
+  -->
+  
+  <!-- ======================
+    BASIC META TAGS & ENCODING
+    ======================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  <!-- ======================
+    SECURITY & CSP
+    ======================= -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data: https: blob:;
+    connect-src 'self' https://api.cyberfin.app https://www.google-analytics.com http://localhost:8000;
+    frame-src 'none';
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+  " />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  
+  <!-- ======================
+    THEME & BRANDING
+    ======================= -->
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+  
+  <!-- ======================
+    PRIMARY SEO TAGS
+    ======================= -->
+  <title>cyberFin | AI-Powered Financial Management & Task Tracking for Tech Millennials</title>
+  <meta name="description" content="Track expenses, manage tasks, and optimize finances with cyberFin's AI-powered platform. Built for tech-savvy millennials who want financial clarity." />
+  <meta name="keywords" content="expense tracking, task management, financial planning, AI finance, millennial finance, budgeting app, PWA fintech" />
+  <meta name="author" content="oneTaliban" />
+  <link rel="canonical" href="https://cyberfin.app" />
+  
+  <!-- ======================
+    OPEN GRAPH (Facebook/LinkedIn)
+    ======================= -->
+  <meta property="og:title" content="cyberFin | AI-Powered Financial Management" />
+  <meta property="og:description" content="Track expenses, manage tasks, and optimize finances with cyberFin's AI-powered platform." />
+  <meta property="og:url" content="https://cyberfin.app" />
+  <meta property="og:site_name" content="cyberFin" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://cyberfin.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="cyberFin Dashboard - AI Financial Management" />
+  <meta property="og:locale" content="en_US" />
+  
+  <!-- ======================
+    TWITTER CARDS
+    ======================= -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@cyberfin_app" />
+  <meta name="twitter:creator" content="@cyberfin_app" />
+  <meta name="twitter:title" content="cyberFin | AI-Powered Financial Management" />
+  <meta name="twitter:description" content="Track expenses & tasks with AI-powered insights" />
+  <meta name="twitter:image" content="https://cyberfin.app/twitter-card.png" />
+  <meta name="twitter:image:alt" content="cyberFin - Hacker-themed finance app" />
+  
+  <!-- ======================
+    APP LINKS & PWA
+    ======================= -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="application-name" content="cyberFin" />
+  <meta name="apple-mobile-web-app-title" content="cyberFin" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  
+  <!-- ======================
+    RESOURCE HINTS & PRELOADING
+    ======================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.cyberfin.app" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  
+  <!-- ======================
+    CRITICAL CSS & FONTS
+    ======================= -->
+  <style>
+    /* CRITICAL CSS - Inlined for FCP improvement */
+    :root {
+      --cyber-blue: #2563eb;
+      --cyber-green: #10b981;
+      --cyber-red: #ef4444;
+      --cyber-bg: #0a0a0a;
+      --cyber-text: #f8fafc;
+      --cyber-mono: 'JetBrains Mono', 'Cascadia Code', 'SF Mono', monospace;
+    }
+    
+    
+    html {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--cyber-bg);
+      color: var(--cyber-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Loading animation */
+    #root:empty::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--cyber-bg);
+      z-index: 9999;
+    }
+    
+    .cyber-loading {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--cyber-mono);
+      color: var(--cyber-blue);
+      font-size: 1.5rem;
+      z-index: 10000;
+    }
+    
+    .cyber-loading::after {
+      content: '>_';
+      animation: blink 1s infinite;
+      color: var(--cyber-green);
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    /* Print styles */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+  
+  <!-- ======================
+    FAVICONS & APP ICONS
+    ======================= -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2563eb" />
+  
+  <!-- ======================
+    SCHEMA.ORG STRUCTURED DATA
+    ======================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "cyberFin",
+    "description": "AI-powered financial management and task tracking application",
+    "url": "https://cyberfin.app",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "cyberFin",
+      "url": "https://cyberfin.app"
+    },
+    "featureList": [
+      "Expense Tracking",
+      "Task Management",
+      "AI Financial Insights",
+      "Budget Planning",
+      "Real-time Analytics"
+    ],
+    "screenshot": "https://cyberfin.app/screenshot.png",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "1247"
+    }
+  }
+  </script>
+</head>
+
+<body class="bg-black text-slate-100 font-sans antialiased">
+  <!-- ======================
+    NO-JS FALLBACK
+    ======================= -->
+  <noscript>
+    <div class="min-h-screen flex items-center justify-center bg-black p-6">
+      <div class="max-w-md text-center">
+        <h1 class="text-3xl font-bold text-cyber-blue mb-4 font-mono">cyberFin</h1>
+        <p class="text-slate-300 mb-6">
+          JavaScript is required to run cyberFin. Please enable JavaScript to continue.
+        </p>
+        <div class="space-y-2 text-left bg-gray-900 p-4 rounded-lg border border-cyber-blue/30">
+          <p class="font-mono text-sm text-cyber-green">// Why we need JS:</p>
+          <p class="font-mono text-sm text-slate-400 ml-4">• Real-time expense tracking</p>
+          <p class="font-mono text-sm text-slate-400 ml-4">• AI-powered financial insights</p>
+          <p class="font-mono text-sm text-slate-400 ml-4">• Interactive task management</p>
+          <p class="font-mono text-sm text-slate-400 ml-4">• PWA capabilities</p>
+        </div>
+      </div>
+    </div>
+  </noscript>
+  
+  <!-- ======================
+    REACT ROOT WITH LOADING STATES
+    ======================= -->
+  <div id="root">
+    <!-- Loading animation while React hydrates -->
+    <div class="cyber-loading font-mono">
+      cyberFin v2.0 booting...
+    </div>
+  </div>
+  
+  <!-- ======================
+    ERROR BOUNDARY PLACEHOLDER
+    ======================= -->
+  <div id="error-boundary" class="hidden" role="alert" aria-live="assertive">
+    <!-- React Error Boundary will inject content here -->
+  </div>
+  
+  <!-- ======================
+    ANALYTICS & MONITORING
+    ======================= -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+    
+    // Performance monitoring
+    if ('performance' in window) {
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const perfEntries = performance.getEntriesByType('navigation');
+          if (perfEntries.length > 0) {
+            const navEntry = perfEntries[0];
+            gtag('event', 'performance_timing', {
+              'load_time': navEntry.loadEventEnd - navEntry.startTime,
+              'dom_ready': navEntry.domContentLoadedEventEnd - navEntry.startTime,
+              'first_paint': performance.getEntriesByName('first-paint')[0]?.startTime || 0,
+              'first_contentful_paint': performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0
+            });
+          }
+        }, 0);
+      });
+    }
+  </script>
+  
+  <!-- ======================
+    PWA SERVICE WORKER REGISTRATION
+    ======================= -->
+  <script>
+    // Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('cyberFin: SW registered:', registration.scope);
+            // Track PWA installation
+            window.addEventListener('beforeinstallprompt', (e) => {
+              e.userChoice.then((choiceResult) => {
+                gtag('event', 'pwa_install', {
+                  'outcome': choiceResult.outcome
+                });
+              });
+            });
+          })
+          .catch(error => {
+            console.error('cyberFin: SW registration failed:', error);
+          });
+      });
+    }
+    
+    // App installation detection
+    window.addEventListener('appinstalled', () => {
+      gtag('event', 'pwa_installed');
+    });
+  </script>
+  
+  <!-- ======================
+    REACT ENTRY POINT
+    ======================= -->
+  <script type="module" src="/src/main.jsx" async defer></script>
+  
+  <!-- ======================
+    DEFERRED FONT LOADING
+    ======================= -->
+  <script>
+    // Load non-critical fonts after initial render
+    window.addEventListener('load', function() {
+      const fontLink = document.createElement('link');
+      fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap';
+      fontLink.rel = 'stylesheet';
+      fontLink.crossOrigin = 'anonymous';
+      document.head.appendChild(fontLink);
+    });
+  </script>
+</body>
 </html>

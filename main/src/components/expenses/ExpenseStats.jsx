@@ -4,23 +4,28 @@ import Terminal from '../common/Terminal';
 import { color } from 'framer-motion';
 
 const ExpenseStats = ({stats}) => {
-    console.log('Stats expenses: ', stats)
+    console.log('Stats expenses: ', stats);
+
+    const balance = parseFloat(stats.balance) || 0;
+    const total_income = parseFloat(stats.total_income) || 0;
+    const total_expenses = parseFloat(stats.total_expenses) || 0;
+
     const statCards = [
         {
             label: 'Total Balance',
-            value: `$${stats.balance.toFixed(2)}`,
+            value: `$${balance.toFixed(2)}`,
             icon: Wallet,
-            color: stats.balance >= 0 ? 'text-hacker-green' : 'text-hacker-red',
+            color: balance >= 0 ? 'text-hacker-green' : 'text-hacker-red',
         },
         {
             label: 'Total Income',
-            value: `$${stats.total_income.toFixed(2)}`,
+            value: `$${total_income.toFixed(2)}`,
             icon: TrendingUp,
             color: 'text-hacker-green',
         },
         {
             label: 'Total Expenses',
-            value: `$${stats.total_expenses.toFixed(2)}`,
+            value: `$${total_expenses.toFixed(2)}`,
             icon: TrendingDown,
             color: 'text-hacker-red'
         },

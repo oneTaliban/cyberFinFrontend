@@ -3,17 +3,19 @@ import { CheckCircle, Clock, AlertCircle, Target } from 'lucide-react'
 import Terminal from '../common/Terminal'
 
 const TaskStats = ({ stats }) => {
-
+    const total_tasks = parseFloat(stats.total_tasks) || 0;
+    const completed_tasks = parseFloat(stats.completed_tasks) || 0;
+    const completion_rate = parseFloat(stats.completion_rate) || 0;
     const statCards = [
         {
             label: 'Total Tasks',
-            value: stats.total_tasks,
+            value: total_tasks,
             icon: Target,
             color: 'text-hacker-blue',
         },
         {
             label: 'Completed',
-            value: stats.completed_tasks,
+            value: completed_tasks,
             icon: CheckCircle,
             color: 'text-hacker-green',
         },
@@ -25,7 +27,7 @@ const TaskStats = ({ stats }) => {
         },
         {
             label: 'Completion Rate',
-            value: `${stats.completion_rate.toFixed(1)}%`,
+            value: `${completion_rate.toFixed(1)}%`,
             icon: AlertCircle,
             color: 'text-hacker-green',
         },
